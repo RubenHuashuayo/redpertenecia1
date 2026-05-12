@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mi red de pertenencia - Pedro</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;700;800&display=swap');
+
+:root{
+  --bg:#15110c;
+  --paper:#211b12;
+  --paper-2:#2b2316;
+  --gold:#d7b85e;
+  --gold-2:#f1d58b;
+  --gold-soft:rgba(215,184,94,.18);
+  --ink:#e5d6a5;
+  --muted:rgba(229,214,165,.66);
+  --line:rgba(215,184,94,.38);
+  --danger:#f7d883;
+  --shadow:rgba(0,0,0,.48);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{min-height:100%}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:22px;
+  overflow:auto;
+  color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at top left,rgba(117,83,26,.24),transparent 34%),
+    radial-gradient(circle at bottom right,rgba(220,171,62,.13),transparent 34%),
+    linear-gradient(135deg,#0f0c08,#21170f 58%,#0d0a07);
+}
+
+/* Fondo con textura de papel antiguo */
+.wrap{
+  position:relative;
+  width:min(1040px,96vw);
+  min-height:min(760px,96vh);
+  padding:38px 40px 28px;
+  border:1px solid rgba(229,203,128,.28);
+  border-radius:22px;
+  isolation:isolate;
+  overflow:hidden;
+  box-shadow:
+    0 28px 90px rgba(0,0,0,.55),
+    inset 0 0 0 1px rgba(255,231,160,.05);
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,0)),
+    repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(180,139,60,.06) 39px),
+    repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(180,139,60,.045) 39px),
+    radial-gradient(circle at 18% 17%,rgba(255,205,104,.12),transparent 26%),
+    radial-gradient(circle at 78% 82%,rgba(0,0,0,.26),transparent 37%),
+    var(--paper);
+}
+
+.wrap::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.22;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  mix-blend-mode:soft-light;
+}
+
+.wrap::after{
+  content:"";
+  position:absolute;
+  inset:14px;
+  border:1px solid rgba(215,184,94,.16);
+  border-radius:16px;
+  pointer-events:none;
+}
+
+.corner{position:absolute;width:38px;height:38px;z-index:5;}
+.corner::before,.corner::after{content:'';position:absolute;background:rgba(241,213,139,.58);}
+.corner::before{width:100%;height:1px;top:0;left:0;}
+.corner::after{width:1px;height:100%;top:0;left:0;}
+.tl{top:20px;left:20px;}
+.tr{top:20px;right:20px;transform:scaleX(-1);}
+.bl{bottom:20px;left:20px;transform:scaleY(-1);}
+.br{bottom:20px;right:20px;transform:scale(-1);}
+
+.topo-svg{
+  position:absolute;
+  inset:-40px;
+  width:calc(100% + 80px);
+  height:calc(100% + 80px);
+  opacity:.16;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* Barra superior */
+.toolbar{
+  position:relative;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border:1px solid rgba(215,184,94,.22);
+  border-radius:999px;
+  color:rgba(241,213,139,.82);
+  background:rgba(20,14,8,.38);
+  font-size:11px;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+}
+
+.badge .dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 18px rgba(215,184,94,.8);
+}
+
+.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+button.action{
+  border:1px solid rgba(215,184,94,.26);
+  background:rgba(17,13,8,.38);
+  color:var(--ink);
+  padding:9px 12px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:700;
+  transition:.25s ease;
+}
+
+button.action:hover{
+  transform:translateY(-1px);
+  border-color:rgba(241,213,139,.65);
+  background:rgba(215,184,94,.12);
+}
+
+/* Cabecera */
+.header{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  max-width:850px;
+  margin:0 auto;
+}
+
+.over{
+  font-family:'Cinzel',serif;
+  font-size:10px;
+  letter-spacing:5px;
+  color:rgba(241,213,139,.58);
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+.titulo{
+  font-family:'Cinzel',serif;
+  font-size:clamp(29px,5.4vw,58px);
+  font-weight:900;
+  color:var(--gold-2);
+  letter-spacing:3px;
+  line-height:.98;
+  text-shadow:0 0 34px rgba(215,184,94,.25);
+}
+
+.subtitulo{
+  margin:14px auto 0;
+  max-width:720px;
+  font-family:'IM Fell English',serif;
+  font-style:italic;
+  font-size:clamp(15px,2vw,19px);
+  line-height:1.35;
+  color:rgba(241,213,139,.68);
+}
+
+.div{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:18px 0 10px;
+}
+
+.div-line{
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(241,213,139,.46),transparent);
+}
+
+.div-diamond{
+  width:8px;
+  height:8px;
+  background:rgba(241,213,139,.72);
+  transform:rotate(45deg);
+  box-shadow:0 0 18px rgba(241,213,139,.3);
+}
+
+.instruccion-click{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  color:rgba(229,214,165,.8);
+  font-size:13px;
+  margin:4px 0 8px;
+}
+
+.instruccion-click strong{color:var(--gold-2)}
+
+/* Red de pertenencia */
+.red{
+  position:relative;
+  z-index:2;
+  width:100%;
+  min-height:560px;
+  margin-top:4px;
+}
+
+.red-inner{
+  position:absolute;
+  inset:0;
+}
+
+.conectores{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+}
+
+@keyframes pulseLine{
+  0%,100%{opacity:.22;stroke-dashoffset:0}
+  50%{opacity:.72;stroke-dashoffset:-18}
+}
+
+.linea-base{
+  stroke:rgba(215,184,94,.36);
+  stroke-width:1.15;
+  fill:none;
+  stroke-dasharray:7 8;
+  animation:pulseLine 4.8s ease-in-out infinite;
+}
+
+.dot{
+  fill:var(--gold);
+  opacity:.8;
+  filter:drop-shadow(0 0 8px rgba(215,184,94,.45));
+}
+
+/* Nodo central */
+.centro{
+  position:absolute;
+  left:50%;
+  top:51%;
+  transform:translate(-50%,-50%);
+  width:178px;
+  height:178px;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  cursor:pointer;
+  border:0;
+  color:inherit;
+  background:none;
+}
+
+.centro::before{
+  content:"";
+  position:absolute;
+  inset:-13px;
+  border:1px solid rgba(241,213,139,.20);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 12px rgba(215,184,94,.035),
+    0 0 44px rgba(215,184,94,.10);
+}
+
+.centro-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:2px solid rgba(241,213,139,.72);
+  background:
+    radial-gradient(circle at 50% 42%,rgba(241,213,139,.14),transparent 45%),
+    radial-gradient(circle at center,#2b2213 58%,#171109 100%);
+  box-shadow:
+    0 16px 38px rgba(0,0,0,.45),
+    inset 0 0 0 9px rgba(215,184,94,.045);
+}
+
+.centro-ring::after{
+  content:"";
+  position:absolute;
+  inset:15px;
+  border-radius:50%;
+  border:1px dashed rgba(241,213,139,.32);
+}
+
+.avatar{
+  position:relative;
+  z-index:2;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  margin-bottom:7px;
+  border:1px solid rgba(241,213,139,.42);
+  display:grid;
+  place-items:center;
+  background:rgba(215,184,94,.08);
+}
+
+.avatar svg{
+  width:28px;
+  height:28px;
+  fill:none;
+  stroke:var(--gold-2);
+  stroke-width:1.5;
+}
+
+.centro-yo{
+  position:relative;
+  z-index:2;
+  font-family:'Cinzel',serif;
+  font-size:9px;
+  letter-spacing:4px;
+  color:rgba(241,213,139,.55);
+}
+
+.centro-nombre{
+  position:relative;
+  z-index:2;
+  font-family:'Cinzel',serif;
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--gold-2);
+  text-shadow:0 0 20px rgba(215,184,94,.35);
+}
+
+.centro-sep{
+  position:relative;
+  z-index:2;
+  width:46px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:5px auto 6px;
+}
+
+.centro-coord{
+  position:relative;
+  z-index:2;
+  max-width:135px;
+  font-family:'IM Fell English',serif;
+  font-size:10px;
+  line-height:1.18;
+  color:rgba(241,213,139,.58);
+}
+
+
+/* Fotos fijas para servidor Git / GitHub Pages */
+.foto-contenedor{
+  position:relative;
+  z-index:3;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  margin:0 auto 8px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:1.8px solid rgba(241,213,139,.72);
+  background:
+    radial-gradient(circle at center,rgba(241,213,139,.12),rgba(215,184,94,.04)),
+    rgba(20,14,8,.42);
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.15),0 0 18px rgba(215,184,94,.12);
+}
+
+.foto-centro{
+  width:68px;
+  height:68px;
+  margin-bottom:7px;
+  border-width:2px;
+}
+
+.foto-red{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.foto-placeholder{
+  position:absolute;
+  inset:0;
+  display:none;
+  place-items:center;
+  text-align:center;
+  padding:4px;
+  font-size:8px;
+  font-weight:800;
+  line-height:1.15;
+  letter-spacing:.8px;
+  color:rgba(241,213,139,.76);
+  text-transform:uppercase;
+}
+
+.foto-red.no-foto{
+  display:none;
+}
+
+.foto-red.no-foto + .foto-placeholder{
+  display:grid;
+}
+
+@media print{
+  .foto-contenedor{
+    border-color:#8f773e;
+    background:#f7edd0;
+  }
+  .foto-placeholder{
+    color:#6b5522;
+  }
+}
+
+/* Nodos */
+.nodo{
+  position:absolute;
+  width:156px;
+  min-height:142px;
+  z-index:4;
+  border:0;
+  cursor:pointer;
+  color:inherit;
+  background:none;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1), filter .28s ease;
+}
+
+.nodo:hover,
+.nodo:focus-visible{
+  transform:translateY(-4px) scale(1.04);
+  filter:brightness(1.12);
+  outline:none;
+}
+
+.nodo-card{
+  position:absolute;
+  inset:0;
+  clip-path:polygon(50% 0%,96% 24%,96% 76%,50% 100%,4% 76%,4% 24%);
+  background:
+    linear-gradient(145deg,rgba(255,230,150,.08),rgba(255,230,150,0) 36%),
+    rgba(24,18,10,.94);
+  border:1px solid transparent;
+}
+
+.nodo-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  clip-path:polygon(50% 0%,96% 24%,96% 76%,50% 100%,4% 76%,4% 24%);
+  padding:1.5px;
+  background:linear-gradient(160deg,rgba(241,213,139,.7),rgba(215,184,94,.1),rgba(241,213,139,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+
+.nodo-content{
+  position:relative;
+  z-index:2;
+  min-height:142px;
+  padding:25px 17px 21px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.nodo-icon{
+  width:28px;
+  height:28px;
+  margin-bottom:7px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(215,184,94,.1);
+  border:1px solid rgba(241,213,139,.22);
+}
+
+.nodo-icon svg{
+  width:17px;
+  height:17px;
+  stroke:var(--gold-2);
+  stroke-width:1.7;
+  fill:none;
+}
+
+.nodo-num{
+  font-family:'Cinzel',serif;
+  font-size:8px;
+  letter-spacing:2px;
+  color:rgba(241,213,139,.42);
+}
+
+.nodo-titulo{
+  margin-top:2px;
+  font-family:'Cinzel',serif;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:1.3px;
+  color:var(--gold-2);
+  text-transform:uppercase;
+}
+
+.nodo-sub{
+  margin-top:5px;
+  font-family:'IM Fell English',serif;
+  font-style:italic;
+  font-size:12px;
+  line-height:1.24;
+  color:rgba(229,214,165,.68);
+}
+
+.n-familia{left:7%;top:9%;}
+.n-amigos{right:7%;top:9%;}
+.n-cultura{left:50%;top:1%;transform:translateX(-50%);}
+.n-cultura:hover,.n-cultura:focus-visible{transform:translateX(-50%) translateY(-4px) scale(1.04);}
+.n-colegio{left:7%;bottom:8%;}
+.n-comunidad{right:7%;bottom:8%;}
+.n-metas{left:50%;bottom:0;transform:translateX(-50%);}
+.n-metas:hover,.n-metas:focus-visible{transform:translateX(-50%) translateY(-4px) scale(1.04);}
+
+/* Panel informativo */
+.panel-guia{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translate(-50%,18px);
+  width:min(680px,92vw);
+  z-index:50;
+  border:1px solid rgba(241,213,139,.54);
+  border-radius:18px;
+  background:
+    linear-gradient(145deg,rgba(241,213,139,.08),rgba(241,213,139,0) 30%),
+    rgba(31,24,13,.96);
+  box-shadow:0 24px 70px rgba(0,0,0,.58),0 0 36px rgba(215,184,94,.13);
+  color:var(--ink);
+  padding:18px 20px 17px;
+  opacity:0;
+  visibility:hidden;
+  transition:.28s ease;
+  backdrop-filter:blur(9px);
+}
+
+.panel-guia.activo{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+
+.panel-top{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  justify-content:space-between;
+}
+
+.panel-guia h2{
+  font-family:'Cinzel',serif;
+  font-size:20px;
+  color:var(--gold-2);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+
+.panel-guia p{
+  font-family:'Inter',sans-serif;
+  font-size:15px;
+  line-height:1.58;
+  color:rgba(244,230,187,.9);
+}
+
+.panel-guia .modo{
+  margin-top:10px;
+  border-top:1px solid rgba(215,184,94,.16);
+  padding-top:9px;
+  font-family:'IM Fell English',serif;
+  font-style:italic;
+  font-size:13px;
+  color:rgba(241,213,139,.6);
+}
+
+.cerrar-panel{
+  flex:0 0 auto;
+  border:1px solid rgba(241,213,139,.35);
+  background:transparent;
+  color:var(--gold-2);
+  width:31px;
+  height:31px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:18px;
+  line-height:1;
+  transition:.2s ease;
+}
+
+.cerrar-panel:hover{
+  background:rgba(241,213,139,.12);
+}
+
+/* Guía impresa */
+.guia-impresa{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:16px;
+}
+
+.guia-card{
+  border:1px solid rgba(215,184,94,.18);
+  background:rgba(20,14,8,.28);
+  border-radius:14px;
+  padding:12px;
+}
+
+.guia-card h3{
+  font-family:'Cinzel',serif;
+  color:var(--gold-2);
+  font-size:12px;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+
+.guia-card p{
+  font-size:12px;
+  line-height:1.42;
+  color:rgba(229,214,165,.68);
+}
+
+/* Footer */
+.footer{
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:16px;
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid rgba(215,184,94,.14);
+}
+
+.footer-code{
+  font-family:'Cinzel',serif;
+  font-size:9px;
+  letter-spacing:2px;
+  color:rgba(241,213,139,.43);
+  white-space:nowrap;
+}
+
+.footer-nota{
+  text-align:center;
+  font-family:'IM Fell English',serif;
+  font-style:italic;
+  font-size:14px;
+  color:rgba(241,213,139,.52);
+}
+
+/* Sello */
+.sello{
+  position:absolute;
+  right:46px;
+  top:92px;
+  width:78px;
+  height:78px;
+  border:1px solid rgba(241,213,139,.18);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  z-index:1;
+  opacity:.42;
+}
+
+.sello::after{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px dashed rgba(241,213,139,.18);
+  border-radius:50%;
+}
+
+.sello-inner{
+  font-family:'Cinzel',serif;
+  font-size:7px;
+  letter-spacing:2px;
+  color:rgba(241,213,139,.76);
+  text-align:center;
+  line-height:1.55;
+  text-transform:uppercase;
+}
+
+/* Responsive */
+@media (max-width: 780px){
+  body{padding:10px;align-items:flex-start;}
+  .wrap{padding:24px 16px 20px;border-radius:16px;}
+  .toolbar{flex-direction:column;align-items:stretch;}
+  .actions{justify-content:center;}
+  .sello{display:none;}
+  .red{
+    min-height:auto;
+    margin-top:18px;
+  }
+  .red-inner{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+  }
+  .conectores{display:none;}
+  .centro{
+    position:relative;
+    left:auto;
+    top:auto;
+    transform:none;
+    grid-column:1/-1;
+    margin:0 auto 8px;
+  }
+  .nodo,
+  .n-familia,.n-amigos,.n-cultura,.n-colegio,.n-comunidad,.n-metas{
+    position:relative;
+    inset:auto;
+    transform:none;
+    width:100%;
+    min-height:136px;
+  }
+  .nodo:hover,
+  .nodo:focus-visible,
+  .n-cultura:hover,
+  .n-cultura:focus-visible,
+  .n-metas:hover,
+  .n-metas:focus-visible{
+    transform:translateY(-3px) scale(1.02);
+  }
+  .nodo-content{min-height:136px;padding:22px 13px 18px;}
+  .guia-impresa{grid-template-columns:1fr;}
+  .footer{flex-direction:column;gap:6px;}
+}
+
+@media (max-width: 460px){
+  .red-inner{grid-template-columns:1fr;}
+  .titulo{font-size:32px;}
+  .over{letter-spacing:3px;}
+  .panel-guia{bottom:12px;}
+}
+
+/* Modo impresión */
+@media print{
+  @page{size:A4 portrait;margin:10mm;}
+  body{
+    background:white;
+    padding:0;
+    color:#2d2415;
+  }
+  .wrap{
+    width:100%;
+    min-height:auto;
+    box-shadow:none;
+    border:1px solid #8f773e;
+    background:#fbf4dc;
+    color:#2d2415;
+    padding:22px;
+    break-inside:avoid;
+  }
+  .wrap::before{opacity:.05;}
+  .toolbar,.panel-guia{display:none !important;}
+  .instruccion-click{display:none !important;}
+  .titulo,.nodo-titulo,.centro-nombre,.guia-card h3,.footer-code{color:#5c451a;text-shadow:none;}
+  .subtitulo,.centro-coord,.nodo-sub,.footer-nota,.guia-card p{color:#4d4026;}
+  .red{min-height:485px;}
+  .guia-impresa{grid-template-columns:repeat(2,1fr);gap:8px;}
+  .guia-card{border-color:#9f8545;background:rgba(255,255,255,.25);}
+}
+</style>
+</head>
+
+<body>
+<main class="wrap" aria-label="Red de pertenencia personal de Pedro">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <svg class="topo-svg" viewBox="0 0 1100 820" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <style>
+      .topo{fill:none;stroke:#d7b85e;stroke-width:1;}
+      @keyframes topoPulse{0%,100%{stroke-opacity:.22}50%{stroke-opacity:.72}}
+      .t1{animation:topoPulse 7s 0s ease-in-out infinite;}
+      .t2{animation:topoPulse 7s 1.2s ease-in-out infinite;}
+      .t3{animation:topoPulse 7s 2.4s ease-in-out infinite;}
+      .t4{animation:topoPulse 7s 3.6s ease-in-out infinite;}
+      .t5{animation:topoPulse 7s 4.8s ease-in-out infinite;}
+    </style>
+    <ellipse class="topo t1" cx="550" cy="410" rx="465" ry="318"/>
+    <ellipse class="topo t2" cx="550" cy="410" rx="370" ry="255"/>
+    <ellipse class="topo t3" cx="550" cy="410" rx="285" ry="195"/>
+    <ellipse class="topo t4" cx="550" cy="410" rx="200" ry="138"/>
+    <ellipse class="topo t5" cx="550" cy="410" rx="118" ry="82"/>
+    <path class="topo t1" d="M20,170 Q145,20 380,80 Q625,145 825,50 Q990,-20 1100,130"/>
+    <path class="topo t2" d="M0,320 Q160,185 420,245 Q680,305 870,205 Q1030,125 1100,285"/>
+    <path class="topo t3" d="M15,555 Q155,425 390,490 Q655,560 865,430 Q1015,340 1100,490"/>
+    <path class="topo t4" d="M0,700 Q170,600 410,650 Q720,720 915,612 Q1030,560 1100,660"/>
+  </svg>
+
+
+  <header class="header">
+    <div class="over">Identidad · vínculos · raíces</div>
+    <h1 class="titulo">MI RED DE PERTENENCIA</h1>
+    <p class="subtitulo">Las personas, los lugares, la cultura y los sueños que me acompañan forman parte de quien soy.</p>
+  </header>
+
+  <div class="div" aria-hidden="true">
+    <div class="div-line"></div>
+    <div class="div-diamond"></div>
+    <div class="div-line"></div>
+  </div>
+
+  <p class="instruccion-click">
+    Toca o haz clic en cada parte de la red para conocer su significado.
+  </p>
+
+  <section class="red" aria-label="Mapa visual de pertenencia">
+    <div class="red-inner">
+
+      <svg class="conectores" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+        <line class="linea-base" x1="500" y1="315" x2="153" y2="103"/>
+        <line class="linea-base" x1="500" y1="315" x2="847" y2="103"/>
+        <line class="linea-base" x1="500" y1="315" x2="500" y2="58"/>
+        <line class="linea-base" x1="500" y1="315" x2="153" y2="530"/>
+        <line class="linea-base" x1="500" y1="315" x2="847" y2="530"/>
+        <line class="linea-base" x1="500" y1="315" x2="500" y2="585"/>
+        <circle class="dot" cx="153" cy="103" r="4"/>
+        <circle class="dot" cx="847" cy="103" r="4"/>
+        <circle class="dot" cx="500" cy="58" r="4"/>
+        <circle class="dot" cx="153" cy="530" r="4"/>
+        <circle class="dot" cx="847" cy="530" r="4"/>
+        <circle class="dot" cx="500" cy="585" r="4"/>
+        <circle class="dot" cx="500" cy="315" r="6"/>
+      </svg>
+
+      <button class="centro" type="button" data-titulo="Yo" data-info="Soy Pedro Rubén Huashuayo Huaytalla. Estoy en el centro porque esta red reúne a las personas, lugares, valores y sueños que fortalecen mi identidad y me ayudan a crecer.">
+        <div class="centro-ring"></div>
+        <div class="foto-contenedor foto-centro">
+          <img src="images/Dio.png" alt="Foto de Pedro" class="foto-red" onerror="this.classList.add('no-foto')" />
+          <span class="foto-placeholder">Foto<br>Pedro</span>
+        </div>
+        <div class="centro-yo">YO</div>
+        <div class="centro-nombre">Pedro</div>
+        <div class="centro-sep"></div>
+        <div class="centro-coord">Pedro Rubén Huashuayo Huaytalla</div>
+      </button>
+
+      <button class="nodo n-familia" type="button" data-titulo="Familia" data-info="Mi familia está formada por mi papá Telesforo Huashuayo y mi mamá Olga Huaytalla. En ellos encuentro cariño, orientación y valores como el respeto, el esfuerzo y la responsabilidad.">
+        <div class="nodo-card"></div>
+        <div class="nodo-content">
+          <div class="foto-contenedor">
+            <img src="images/fami.jpeg" alt="Foto de mi familia" class="foto-red" onerror="this.classList.add('no-foto')" />
+            <span class="foto-placeholder">Foto<br>familia</span>
+          </div>
+          <div class="nodo-num">01</div>
+          <div class="nodo-titulo">Familia</div>
+          <div class="nodo-sub">Papá: Telesforo<br/>Mamá: Olga</div>
+        </div>
+      </button>
+
+      <button class="nodo n-amigos" type="button" data-titulo="Amigos" data-info="Mis amigos Ademir y Franklin representan la confianza, la alegría y el compañerismo. Con ellos comparto momentos importantes y aprendo el valor de la amistad.">
+        <div class="nodo-card"></div>
+        <div class="nodo-content">
+          <div class="foto-contenedor">
+            <img src="images/amigo.jpg" alt="Foto de mis amigos" class="foto-red" onerror="this.classList.add('no-foto')" />
+            <span class="foto-placeholder">Foto<br>amigos</span>
+          </div>
+          <div class="nodo-num">02</div>
+          <div class="nodo-titulo">Amigos</div>
+          <div class="nodo-sub">Ademir y Franklin</div>
+        </div>
+      </button>
+
+      <button class="nodo n-cultura" type="button" data-titulo="Cultura" data-info="Mi cultura nace en Cangallo. Sus costumbres, historia, memoria y tradiciones son raíces que me permiten reconocer de dónde vengo y valorar mi identidad.">
+        <div class="nodo-card"></div>
+        <div class="nodo-content">
+          <div class="foto-contenedor">
+            <img src="images/bajada.jpg" alt="Foto de mi cultura" class="foto-red" onerror="this.classList.add('no-foto')" />
+            <span class="foto-placeholder">Foto<br>cultura</span>
+          </div>
+          <div class="nodo-num">03</div>
+          <div class="nodo-titulo">Cultura</div>
+          <div class="nodo-sub">Raíces y tradiciones de Cangallo</div>
+        </div>
+      </button>
+
+      <button class="nodo n-colegio" type="button" data-titulo="Colegio" data-info="Mi colegio, Santa Rosa de Cangallo, es un espacio donde aprendo, convivo y desarrollo valores. Allí fortalezco mis conocimientos y comparto experiencias con mis compañeros.">
+        <div class="nodo-card"></div>
+        <div class="nodo-content">
+          <div class="foto-contenedor">
+            <img src="images/colegio.jpeg" alt="Foto de mi colegio" class="foto-red" onerror="this.classList.add('no-foto')" />
+            <span class="foto-placeholder">Foto<br>colegio</span>
+          </div>
+          <div class="nodo-num">04</div>
+          <div class="nodo-titulo">Colegio</div>
+          <div class="nodo-sub">Mi espacio para aprender y convivir</div>
+        </div>
+      </button>
+
+      <button class="nodo n-comunidad" type="button" data-titulo="Comunidad" data-info="Mi comunidad es Cangallo: mi tierra, mi gente y mi historia. Este lugar me da sentido de pertenencia y me enseña a valorar lo que compartimos como comunidad.">
+        <div class="nodo-card"></div>
+        <div class="nodo-content">
+          <div class="foto-contenedor">
+            <img src="images/cangallo.jpg" alt="Foto de mi comunidad" class="foto-red" onerror="this.classList.add('no-foto')" />
+            <span class="foto-placeholder">Foto<br>comunidad</span>
+          </div>
+          <div class="nodo-num">05</div>
+          <div class="nodo-titulo">Comunidad</div>
+          <div class="nodo-sub">Mi tierra, mi historia y mi gente</div>
+        </div>
+      </button>
+
+      <button class="nodo n-metas" type="button" data-titulo="Mis metas" data-info="Mi meta es seguir adelante y nunca rendirme. Esta parte representa mi deseo de superarme, aprender de cada dificultad y avanzar con perseverancia.">
+        <div class="nodo-card"></div>
+        <div class="nodo-content">
+          <div class="foto-contenedor">
+            <img src="images/metas.png" alt="Foto de mis metas" class="foto-red" onerror="this.classList.add('no-foto')" />
+            <span class="foto-placeholder">Foto<br>metas</span>
+          </div>
+          <div class="nodo-num">06</div>
+          <div class="nodo-titulo">Mis metas</div>
+          <div class="nodo-sub">Seguir adelante con perseverancia</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <section class="guia-impresa" aria-label="Resumen de cada parte de la red">
+    <article class="guia-card">
+      <h3>Yo</h3>
+      <p>Soy la persona principal de esta red. Mi identidad se fortalece con mis vínculos, mis raíces y mis metas.</p>
+    </article>
+    <article class="guia-card">
+      <h3>Familia</h3>
+      <p>Representa el cariño, el apoyo y los valores que recibo en casa para seguir creciendo como persona.</p>
+    </article>
+    <article class="guia-card">
+      <h3>Amigos</h3>
+      <p>Son las personas con quienes comparto confianza, alegría, respeto y momentos importantes de mi vida.</p>
+    </article>
+    <article class="guia-card">
+      <h3>Cultura</h3>
+      <p>Expresa mis raíces, costumbres, tradiciones e historia vinculadas a la cultura de Cangallo.</p>
+    </article>
+    <article class="guia-card">
+      <h3>Colegio</h3>
+      <p>Es el lugar donde aprendo, convivo, desarrollo valores y construyo nuevas oportunidades.</p>
+    </article>
+    <article class="guia-card">
+      <h3>Comunidad</h3>
+      <p>Cangallo es mi tierra y mi gente; allí encuentro pertenencia, memoria y experiencias compartidas.</p>
+    </article>
+    <article class="guia-card">
+      <h3>Metas</h3>
+      <p>Representan mi deseo de superarme, avanzar con perseverancia y no rendirme ante las dificultades.</p>
+    </article>
+  </section>
+
+  <div class="div" aria-hidden="true">
+    <div class="div-line"></div>
+    <div class="div-diamond"></div>
+    <div class="div-line"></div>
+  </div>
+
+  <footer class="footer footer-simple">
+    <div class="footer-nota">“Mi identidad se construye con mis raíces, mis vínculos y mis sueños.”</div>
+  </footer>
+</main>
+
+
+<aside class="panel-guia" id="panelGuia" aria-live="polite" aria-hidden="true">
+  <div class="panel-top">
+    <div>
+      <h2 id="panelTitulo">Título</h2>
+      <p id="panelTexto">Texto</p>
+    </div>
+    <button class="cerrar-panel" id="cerrarPanel" type="button" aria-label="Cerrar">×</button>
+  </div>
+  <div class="modo">Cada parte de esta red muestra algo valioso de mi vida y de mi identidad.</div>
+</aside>
+
+<script>
+const panel = document.getElementById('panelGuia');
+const panelTitulo = document.getElementById('panelTitulo');
+const panelTexto = document.getElementById('panelTexto');
+const cerrarPanel = document.getElementById('cerrarPanel');
+
+function abrirPanel(elemento){
+  panelTitulo.textContent = elemento.dataset.titulo;
+  panelTexto.textContent = elemento.dataset.info;
+  panel.classList.add('activo');
+  panel.setAttribute('aria-hidden','false');
+}
+
+function cerrar(){
+  panel.classList.remove('activo');
+  panel.setAttribute('aria-hidden','true');
+}
+
+document.querySelectorAll('[data-info]').forEach(elemento => {
+  elemento.addEventListener('click', () => abrirPanel(elemento));
+});
+
+cerrarPanel.addEventListener('click', cerrar);
+
+document.addEventListener('keydown', (event) => {
+  if(event.key === 'Escape') cerrar();
+});
+
+
+window.addEventListener('load', () => {
+  const yo = document.querySelector('.centro');
+  setTimeout(() => abrirPanel(yo), 500);
+});
+</script>
+</body>
+</html>
